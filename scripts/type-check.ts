@@ -3,8 +3,6 @@
  * one is refused. The mistakes are `scripts/catalogue.ts`; README, "Type safety".
  */
 
-import { existsSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { ORMS } from '../tools';
 import { DEFINITION_PROBES, type Probe, QUERY_PROBES, SHARED_FIXES } from './catalogue';
 import { instantiations } from './compiler';
@@ -101,9 +99,9 @@ function weigh(files: readonly Marked[]): Record<string, number> {
 
 /** What a tool's queries compile against, which a reader needs to compile them too. */
 const contextOf = (dir: string) =>
-  ['schema.ts', 'contract.prisma']
-    .map((file) => `tools/${dir}/${file}`)
-    .filter((path) => existsSync(resolve(root, path)));
+  ['schema.ts', 'contract.prisma', 'entities/**/*.ts'].flatMap((file) =>
+    [...new Bun.Glob(`tools/${dir}/${file}`).scanSync(root)].sort(),
+  );
 
 const stems = Object.fromEntries(ORMS.map(({ name, dir }) => [name, dir]));
 

@@ -1,5 +1,6 @@
 import { bunSql } from './bun-sql/tool';
 import { drizzle } from './drizzle/tool';
+import { joist } from './joist/tool';
 import { mikroOrm } from './mikro-orm/tool';
 import { prisma } from './prisma/tool';
 import { rawPg } from './raw-pg/tool';
@@ -8,7 +9,7 @@ import { type Driver, DRIVERS, type Orm, type Tool } from './tool';
 import { typeorm } from './typeorm/tool';
 import { uql } from './uql/tool';
 
-const TOOLS: readonly Tool[] = [rawPg, bunSql, uql, sequelize, typeorm, mikroOrm, drizzle, prisma];
+const TOOLS: readonly Tool[] = [rawPg, bunSql, uql, sequelize, typeorm, mikroOrm, drizzle, prisma, joist];
 
 /** One row of the timing tables: a tool on a driver. */
 export type Entry = { name: string; tool: Tool; driver: Driver; open: NonNullable<Tool['open'][Driver]> };

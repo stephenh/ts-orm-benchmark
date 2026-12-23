@@ -8,7 +8,7 @@
     "partitionByNewline": true,
     "ignoreCase": false
   },
-  "ignorePatterns": ["README.md", "chart.html", "report.json", "results/**"],
+  "ignorePatterns": ["README.md", "chart.html", "report.json", "results/**", "tools/joist/entities/**"],
   "overrides": [
     {
       "files": ["tools/*/queries.ts", "tools/*/definitions*.ts", "tools/*/renames/**"],

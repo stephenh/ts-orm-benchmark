@@ -19,7 +19,7 @@ export type Tool = {
   /** What only an ORM has: a floor is hand-written driver code, with nothing to version or to probe. */
   orm?: {
     pkg: string;
-    /** Each definition file it is scored on, by the name the table gives it. */
+    /** The definition files to score, by column name. Empty when the tool generates its model from the database. */
     definitions: Record<string, string>;
   };
 };

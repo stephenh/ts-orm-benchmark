@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+**New**
+
+- Joist 2.5.0-next.118, timed and weighed on `pg` with its `lazyRows` option, and scored on type safety: 12 of 12. It is not in the definition or rename tables, since it generates its entities from the database.
+
+**Fixed**
+
+- The nested step counts the children in an ORM's own collection. It used to count any collection as one child, so a MikroORM read that loaded no users would have passed.
+
 ## 0.12.0 - 2026-12-23
 
 **New**
