@@ -1,7 +1,8 @@
 {
-  "measured": "2026-12-23T17:52:40.037Z",
+  "measured": "2026-12-24T04:27:03.725Z",
   "versions": {
     "Drizzle": "0.45.4",
+    "Joist": "2.5.0-next.118",
     "MikroORM": "7.2.16",
     "Prisma": "8.0.1",
     "Sequelize": "6.37.8",
@@ -11,11 +12,11 @@
     "TypeScript": "7.1.2"
   },
   "machine": {
-    "cpu": "Apple M4 Max",
-    "cores": 16,
-    "busyBefore": 2.2
+    "cpu": "12th Gen Intel(R) Core(TM) i9-12900K",
+    "cores": 24,
+    "busyBefore": 0.7
   },
-  "postgres": "PostgreSQL 19.0 (Homebrew)",
+  "postgres": "PostgreSQL 19.0",
   "runtimes": {
     "node": "26.13.1"
   },
@@ -30,12 +31,12 @@
         "read": 110,
         "update": 8,
         "readAgain": 9,
-        "nested": 121,
+        "nested": 122,
         "delete": 8,
         "readEmpty": 9
       },
-      "total": 277,
-      "discarded": 0.052,
+      "total": 278,
+      "discarded": 0.055,
       "retained": -123
     },
     {
@@ -46,13 +47,13 @@
         "read": 135,
         "update": 29,
         "readAgain": 29,
-        "nested": 95,
+        "nested": 98,
         "delete": 24,
         "readEmpty": 28
       },
-      "total": 385,
-      "discarded": 0.005,
-      "retained": -409
+      "total": 388,
+      "discarded": 0.002,
+      "retained": -418
     },
     {
       "entry": "Sequelize",
@@ -62,45 +63,45 @@
         "read": 438,
         "update": 66,
         "readAgain": 46,
-        "nested": 595,
+        "nested": 596,
         "delete": 29,
         "readEmpty": 44
       },
-      "total": 1298,
-      "discarded": 0.033,
-      "retained": -310
+      "total": 1299,
+      "discarded": 0.017,
+      "retained": -302
     },
     {
       "entry": "TypeORM",
       "runtime": "node",
       "steps": {
-        "insert": 104,
-        "read": 345,
-        "update": 34,
-        "readAgain": 41,
-        "nested": 523,
-        "delete": 30,
-        "readEmpty": 33
+        "insert": 102,
+        "read": 317,
+        "update": 33,
+        "readAgain": 40,
+        "nested": 515,
+        "delete": 29,
+        "readEmpty": 31
       },
-      "total": 1110,
-      "discarded": 0.005,
-      "retained": -125
+      "total": 1067,
+      "discarded": 0.007,
+      "retained": -754
     },
     {
       "entry": "MikroORM",
       "runtime": "node",
       "steps": {
         "insert": 65,
-        "read": 1259,
+        "read": 1261,
         "update": 42,
-        "readAgain": 87,
-        "nested": 1669,
+        "readAgain": 88,
+        "nested": 1671,
         "delete": 37,
         "readEmpty": 62
       },
-      "total": 3221,
-      "discarded": 0.021,
-      "retained": -696
+      "total": 3226,
+      "discarded": 0.017,
+      "retained": -728
     },
     {
       "entry": "Drizzle",
@@ -115,24 +116,40 @@
         "readEmpty": 30
       },
       "total": 720,
-      "discarded": 0.002,
-      "retained": -361
+      "discarded": 0.005,
+      "retained": -377
     },
     {
       "entry": "Prisma",
       "runtime": "node",
       "steps": {
-        "insert": 315,
-        "read": 2671,
+        "insert": 306,
+        "read": 2670,
         "update": 91,
-        "readAgain": 87,
+        "readAgain": 86,
         "nested": 1447,
-        "delete": 83,
-        "readEmpty": 75
+        "delete": 81,
+        "readEmpty": 74
       },
-      "total": 4769,
-      "discarded": 0.026,
-      "retained": -135
+      "total": 4755,
+      "discarded": 0.036,
+      "retained": -1103
+    },
+    {
+      "entry": "Joist",
+      "runtime": "node",
+      "steps": {
+        "insert": 154,
+        "read": 150,
+        "update": 43,
+        "readAgain": 46,
+        "nested": 342,
+        "delete": 37,
+        "readEmpty": 45
+      },
+      "total": 817,
+      "discarded": 0.01,
+      "retained": -843
     }
   ]
 }
