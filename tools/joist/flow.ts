@@ -30,6 +30,8 @@ async function insertUsers(em: EntityManager): Promise<User[]> {
       createdAt: user.createdAt,
     });
   });
-  await em.flush();
+  // Joist opens a transaction for every flush by default. The other entries send their insert without one, so skip it
+  // here too, to compare the same work.
+  await em.flush({ transaction: false });
   return users;
 }
