@@ -4,7 +4,7 @@
 
 **New**
 
-- Joist 2.5.0-next.127, timed and weighed on `pg` with its `lazyRows` option, and scored on type safety: 12 of 12. It is not in the definition or rename tables, since it generates its entities from the database.
+- Joist 2.5.0-next.139, timed and weighed on `pg` with its `lazyRows` option, and scored on type safety: 12 of 12. It is not in the definition or rename tables, since it generates its entities from the database.
 
 **Fixed**
 

@@ -15,6 +15,7 @@ import {
   type IdOf,
   isLoaded,
   type JsonPayload,
+  keyToTaggedId,
   type Lens,
   type Loaded,
   type LoadHint,
@@ -30,7 +31,6 @@ import {
   setField,
   setOpts,
   type TaggedId,
-  toIdOf,
   toJSON,
   type ToJsonHint,
   updatePartial,
@@ -154,11 +154,11 @@ export abstract class UserCodegen extends BaseEntity<EntityManager, number, numb
   readonly company: ManyToOneReference<User, Company, undefined> = hasOne();
 
   get id(): UserId {
-    return this.idMaybe || failNoIdYet("User");
+    return this.idMaybe ?? failNoIdYet("User");
   }
 
   get idMaybe(): UserId | undefined {
-    return (this.__untaggedId ??= toIdOf(userMeta, this.idTaggedMaybe)) as UserId | undefined;
+    return this.idDbMaybe as UserId | undefined;
   }
 
   get idTagged(): TaggedId {
@@ -166,6 +166,11 @@ export abstract class UserCodegen extends BaseEntity<EntityManager, number, numb
   }
 
   get idTaggedMaybe(): TaggedId | undefined {
+    const id = this.idDbMaybe;
+    return id === undefined ? undefined : keyToTaggedId(userMeta, id);
+  }
+
+  get idDbMaybe(): number | undefined {
     return (this.__readFields & 8) !== 0 ? this.__values.id : getColdField(this, "id", 3);
   }
 
