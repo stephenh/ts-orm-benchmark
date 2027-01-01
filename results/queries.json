@@ -1,13 +1,13 @@
 {
-  "measured": "2026-12-30T02:46:22.827Z",
+  "measured": "2027-01-01T01:46:14.327Z",
   "versions": {
     "Drizzle": "0.45.4",
-    "Joist": "2.5.0-next.171",
+    "Joist": "2.5.0-next.183",
     "MikroORM": "7.2.17",
-    "Prisma": "8.0.1",
+    "Prisma": "8.0.2",
     "Sequelize": "6.37.8",
     "TypeORM": "1.1.4",
-    "UQL": "1.2.0",
+    "UQL": "1.4.0",
     "pg": "8.23.1",
     "TypeScript": "7.1.2"
   },

@@ -46,14 +46,14 @@
     "@types/bun": "^1.5.0",
     "@types/pg": "^8.23.1",
     "drizzle-orm": "0.45.4",
-    "joist-orm": "2.5.0-next.171",
+    "joist-orm": "2.5.0-next.183",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",
     "pg": "8.23.1",
-    "prisma": "8.0.1",
+    "prisma": "8.0.2",
     "sequelize": "6.37.8",
     "typeorm": "1.1.4",
     "typescript": "7.1.2",
-    "uql-orm": "1.2.0"
+    "uql-orm": "1.4.0"
   }
 }

@@ -4,8 +4,8 @@
 
 **New**
 
-- Joist 2.5.0-next.171, timed and weighed on `pg` with its `lazyRows` option, and scored on type safety: 12 of 12. It is not in the definition or rename tables, since it generates its entities from the database.
-- uql-orm 1.2.0 and MikroORM 7.2.17.
+- Joist 2.5.0-next.183, timed and weighed on `pg` with its `lazyRows` option, and scored on type safety: 12 of 12. It is not in the definition or rename tables, since it generates its entities from the database.
+- uql-orm 1.4.0, MikroORM 7.2.17 and Prisma 8.0.2.
 
 **Fixed**
 
