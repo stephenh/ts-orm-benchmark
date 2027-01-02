@@ -1,14 +1,14 @@
 {
   "blocks": {
-    "env": "> PostgreSQL 19.0, Bun 1.5.0, Node 26.13.1, 12th Gen Intel(R) Core(TM) i9-12900K, January 2027. Medians over 2000 rounds after 250 warmup, in turns, one process per entry and runtime. ± is the 95% interval. Other programs held 1.5 of 24 cores.",
-    "versions": "_Versions: [Drizzle](https://orm.drizzle.team) 0.45.4 · [Joist](https://joist-orm.io) 2.5.0-next.183 · [MikroORM](https://mikro-orm.io) 7.2.17 · [Prisma](https://www.prisma.io) 8.0.2 · [Sequelize](https://sequelize.org) 6.37.8 · [TypeORM](https://typeorm.io) 1.1.4 · [UQL](https://uql-orm.dev) 1.4.0 · pg 8.23.1 · TypeScript 7.1.2._",
-    "ranking": "| # | Entry | Adds µs | Total µs |\n| --- | --- | --- | --- |\n| ref | _bun sql_ | floor | 790 |\n| ref | _raw pg_ | floor | 947 |\n| 1 | **Joist** | +250 ± 28 | 1207 |\n| 2 | UQL | +351 ± 16 | 1315 |\n| 2 | UQL (bunSql) | +395 ± 28 | 1215 |\n| 3 | TypeORM | +421 ± 32 | 1399 |\n| 4 | Drizzle (bunSql) | +457 ± 25 | 1265 |\n| 4 | Drizzle | +462 ± 19 | 1438 |\n| 7 | Sequelize | +725 ± 35 | 1725 |\n| 8 | MikroORM | +1725 ± 48 | 2746 |\n| 8 | Prisma | +1739 ± 64 | 2722 |",
-    "headline": "What the ORM itself adds spans 7.0x: 250µs for Joist, 1739µs for Prisma. Totals span only 2.3x, because every entry pays the same database cost.",
-    "steps": "| Entry (µs) | insert | read | nested | Total, 7 steps | Adds |\n| --- | --- | --- | --- | --- | --- |\n| _[bun sql](https://bun.sh/docs/api/sql)_ | 226 | 162 | 197 | 790 | floor |\n| _[raw pg](https://node-postgres.com)_ | 241 | 220 | 242 | 947 | floor |\n| [Joist](https://joist-orm.io) | 388 | 218 | **279** | **1207** | **+250** |\n| [UQL](https://uql-orm.dev) | 271 | 245 | 476 | 1315 | +351 |\n| [UQL (bunSql)](https://uql-orm.dev) | **262** | **209** | 451 | 1215 | +395 |\n| [TypeORM](https://typeorm.io) | 311 | 315 | 389 | 1399 | +421 |\n| [Drizzle (bunSql)](https://orm.drizzle.team) | 313 | 211 | 456 | 1265 | +457 |\n| [Drizzle](https://orm.drizzle.team) | 334 | 268 | 494 | 1438 | +462 |\n| [Sequelize](https://sequelize.org) | 309 | 368 | 548 | 1725 | +725 |\n| [MikroORM](https://mikro-orm.io) | 291 | 785 | 999 | 2746 | +1725 |\n| [Prisma](https://www.prisma.io) | 485 | 772 | 828 | 2722 | +1739 |",
+    "env": "> PostgreSQL 19.0, Bun 1.5.0, Node 26.13.1, 12th Gen Intel(R) Core(TM) i9-12900K, January 2027. Medians over 2000 rounds after 250 warmup, in turns, one process per entry and runtime. ± is the 95% interval. Other programs held 1.4 of 24 cores.",
+    "versions": "_Versions: [Drizzle](https://orm.drizzle.team) 0.45.4 · [Joist](https://joist-orm.io) 2.5.0-next.189 · [MikroORM](https://mikro-orm.io) 7.2.17 · [Prisma](https://www.prisma.io) 8.0.2 · [Sequelize](https://sequelize.org) 6.37.8 · [TypeORM](https://typeorm.io) 1.1.4 · [UQL](https://uql-orm.dev) 1.4.0 · pg 8.23.1 · TypeScript 7.1.2._",
+    "ranking": "| # | Entry | Adds µs | Total µs |\n| --- | --- | --- | --- |\n| ref | _bun sql_ | floor | 769 |\n| ref | _raw pg_ | floor | 906 |\n| 1 | **Joist** | +227 ± 22 | 1140 |\n| 2 | UQL | +352 ± 14 | 1268 |\n| 3 | UQL (bunSql) | +397 ± 15 | 1177 |\n| 3 | TypeORM | +414 ± 23 | 1343 |\n| 3 | Drizzle | +428 ± 17 | 1336 |\n| 4 | Drizzle (bunSql) | +447 ± 17 | 1220 |\n| 7 | Sequelize | +727 ± 24 | 1661 |\n| 8 | MikroORM | +1675 ± 26 | 2591 |\n| 8 | Prisma | +1731 ± 33 | 2643 |",
+    "headline": "What the ORM itself adds spans 7.6x: 227µs for Joist, 1731µs for Prisma. Totals span only 2.3x, because every entry pays the same database cost.",
+    "steps": "| Entry (µs) | insert | read | nested | Total, 7 steps | Adds |\n| --- | --- | --- | --- | --- | --- |\n| _[bun sql](https://bun.sh/docs/api/sql)_ | 220 | 157 | 195 | 769 | floor |\n| _[raw pg](https://node-postgres.com)_ | 234 | 208 | 237 | 906 | floor |\n| [Joist](https://joist-orm.io) | 370 | 210 | **269** | **1140** | **+227** |\n| [UQL](https://uql-orm.dev) | 265 | 234 | 467 | 1268 | +352 |\n| [UQL (bunSql)](https://uql-orm.dev) | **251** | **201** | 445 | 1177 | +397 |\n| [TypeORM](https://typeorm.io) | 300 | 303 | 383 | 1343 | +414 |\n| [Drizzle](https://orm.drizzle.team) | 315 | 251 | 474 | 1336 | +428 |\n| [Drizzle (bunSql)](https://orm.drizzle.team) | 300 | 208 | 448 | 1220 | +447 |\n| [Sequelize](https://sequelize.org) | 299 | 359 | 536 | 1661 | +727 |\n| [MikroORM](https://mikro-orm.io) | 278 | 750 | 959 | 2591 | +1675 |\n| [Prisma](https://www.prisma.io) | 464 | 754 | 817 | 2643 | +1731 |",
     "samples": "```ts\n// bun sql\n{\n  const rows: FlatRow[] = await sql`\n    SELECT c.id AS \"cId\", c.name AS \"cName\", u.id AS \"uId\", u.name AS \"uName\"\n    FROM \"Company\" c LEFT JOIN \"User\" u ON u.\"companyId\" = c.id\n    WHERE c.id <= ${NESTED_LIMIT} ORDER BY c.id\n  `;\n  return nestFlatRows(rows);\n}\n\n// raw pg\nnestFlatRows(\n  (\n    await db.query<FlatRow>(\n      `SELECT c.id \"cId\", c.name \"cName\", u.id \"uId\", u.name \"uName\"\n       FROM \"Company\" c LEFT JOIN \"User\" u ON u.\"companyId\" = c.id\n       WHERE c.id <= $1 ORDER BY c.id`,\n      [NESTED_LIMIT],\n    )\n  ).rows,\n)\n\n// Drizzle, Drizzle (bunSql)\ndb.query.Company.findMany({\n  columns: { id: true, name: true },\n  with: { users: { columns: { id: true, name: true } } },\n  where: (t, { lte }) => lte(t.id, NESTED_LIMIT),\n  orderBy: (t, { asc: a }) => a(t.id),\n})\n\n// Joist\nem().find(Company, { id: { lte: NESTED_LIMIT } }, { populate: 'users', orderBy: { id: 'ASC' } })\n\n// MikroORM\nfork().find(\n  MikroCompanySchema,\n  { id: { $lte: NESTED_LIMIT } },\n  { fields: ['id', 'name', 'users.id', 'users.name'], populate: ['users'], orderBy: { id: 'ASC' } },\n)\n\n// Prisma\nCompany.select('id', 'name')\n  .include('users', (users) => users.select('id', 'name'))\n  .where((company) => company.id.lte(NESTED_LIMIT))\n  .orderBy((company) => company.id.asc())\n  .all()\n\n// Sequelize\nSqCompany.findAll({\n  attributes: ['id', 'name'],\n  include: [{ model: SqUser, as: 'users', attributes: ['id', 'name'] }],\n  where: { id: { [Op.lte]: NESTED_LIMIT } },\n  order: [['id', 'ASC']],\n})\n\n// TypeORM\ncompanies.find({\n  select: { id: true, name: true, users: { id: true, name: true } },\n  relations: { users: true },\n  where: { id: LessThanOrEqual(NESTED_LIMIT) },\n  order: { id: 'ASC' },\n})\n\n// UQL, UQL (bunSql)\nq.findMany(Company, {\n  $select: { id: true, name: true },\n  $populate: { users: { $select: { id: true, name: true } } },\n  $where: { id: { $lte: NESTED_LIMIT } },\n  $sort: { id: 1 },\n})\n```",
-    "runtimes": "| Entry (µs) | Bun p50 | Bun p99 | Node p50 | Node p99 |\n| --- | --- | --- | --- | --- |\n| [raw pg](https://node-postgres.com) | **947** | 2391 | 1064 | **2298** |\n| [Joist](https://joist-orm.io) | **1207** | **2819** | 1351 | 3309 |\n| [UQL](https://uql-orm.dev) | **1315** | **2956** | 1492 | 3634 |\n| [TypeORM](https://typeorm.io) | **1399** | **3589** | 1718 | 3972 |\n| [Drizzle](https://orm.drizzle.team) | **1438** | **2986** | 1747 | 3484 |\n| [Sequelize](https://sequelize.org) | **1725** | **4129** | 2287 | 4452 |\n| [MikroORM](https://mikro-orm.io) | **2746** | **5920** | 3665 | 7062 |\n| [Prisma](https://www.prisma.io) | **2722** | **5392** | 3187 | 6554 |",
-    "memory-env": "> PostgreSQL 19.0, Node 26.13.1, 12th Gen Intel(R) Core(TM) i9-12900K, January 2027. Median KB allocated per step over 60 rounds after 1000 warmup. No entry lost more than 5% of its samples to a collection, and the most any heap had grown after another 60 rounds, collected, was 0KB.",
-    "memory": "| Entry (KB) | insert | read | nested | Total, 7 steps | Adds |\n| --- | --- | --- | --- | --- | --- |\n| _[raw pg](https://node-postgres.com)_ | 12 | 110 | 122 | 278 | floor |\n| [UQL](https://uql-orm.dev) | **45** | 135 | **93** | **387** | **+109** |\n| [Joist](https://joist-orm.io) | 107 | **129** | 205 | 590 | +312 |\n| [Drizzle](https://orm.drizzle.team) | 111 | 266 | 230 | 719 | +441 |\n| [TypeORM](https://typeorm.io) | 102 | 317 | 515 | 1067 | +789 |\n| [Sequelize](https://sequelize.org) | 80 | 438 | 596 | 1299 | +1021 |\n| [MikroORM](https://mikro-orm.io) | 67 | 1263 | 1698 | 3262 | +2984 |\n| [Prisma](https://www.prisma.io) | 306 | 2670 | 1447 | 4754 | +4476 |",
+    "runtimes": "| Entry (µs) | Bun p50 | Bun p99 | Node p50 | Node p99 |\n| --- | --- | --- | --- | --- |\n| [raw pg](https://node-postgres.com) | **906** | 1754 | 1023 | **1585** |\n| [Joist](https://joist-orm.io) | **1140** | **1931** | 1251 | 2125 |\n| [UQL](https://uql-orm.dev) | **1268** | **1995** | 1425 | 2923 |\n| [TypeORM](https://typeorm.io) | **1343** | 3088 | 1591 | **2828** |\n| [Drizzle](https://orm.drizzle.team) | **1336** | **2358** | 1638 | 2580 |\n| [Sequelize](https://sequelize.org) | **1661** | **3000** | 2232 | 3373 |\n| [MikroORM](https://mikro-orm.io) | **2591** | **4595** | 3541 | 5777 |\n| [Prisma](https://www.prisma.io) | **2643** | **4139** | 3034 | 5090 |",
+    "memory-env": "> PostgreSQL 19.0, Node 26.13.1, 12th Gen Intel(R) Core(TM) i9-12900K, January 2027. Median KB allocated per step over 60 rounds after 1000 warmup. No entry lost more than 6% of its samples to a collection, and the most any heap had grown after another 60 rounds, collected, was 0KB.",
+    "memory": "| Entry (KB) | insert | read | nested | Total, 7 steps | Adds |\n| --- | --- | --- | --- | --- | --- |\n| _[raw pg](https://node-postgres.com)_ | 12 | 110 | 122 | 278 | floor |\n| [UQL](https://uql-orm.dev) | **45** | 135 | **93** | **387** | **+109** |\n| [Joist](https://joist-orm.io) | 98 | **121** | 186 | 528 | +250 |\n| [Drizzle](https://orm.drizzle.team) | 111 | 266 | 230 | 719 | +441 |\n| [TypeORM](https://typeorm.io) | 102 | 317 | 515 | 1067 | +789 |\n| [Sequelize](https://sequelize.org) | 80 | 438 | 596 | 1299 | +1021 |\n| [MikroORM](https://mikro-orm.io) | 67 | 1264 | 1703 | 3269 | +2991 |\n| [Prisma](https://www.prisma.io) | 308 | 2670 | 1447 | 4758 | +4480 |",
     "type-safety": "| Mistake | [Drizzle](https://orm.drizzle.team) | [Joist](https://joist-orm.io) | [MikroORM](https://mikro-orm.io) | [Prisma](https://www.prisma.io) | [Sequelize](https://sequelize.org) | [TypeORM](https://typeorm.io) | [UQL](https://uql-orm.dev) |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Misspelled column in the projection | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |\n| Misspelled column in the filter | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |\n| String value against a numeric column | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |\n| Text operator against a numeric column | ❌ | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ |\n| Misspelled column in the sort | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |\n| Sum over a text column | ❌ | ✅ | ❌ | ✅ | ❌ | ✅ | ✅ |\n| Misspelled column inside a loaded relation | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |\n| Misspelled column in inserted data | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |\n| Required column left out of inserted data | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |\n| Number written into a text column | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |\n| Reading a column the projection left out | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ |\n| Reading a misspelled column off a loaded relation | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |\n| **Caught** | 10 of 12 | **12 of 12** | 10 of 12 | **12 of 12** | 6 of 12 | 10 of 12 | **12 of 12** |",
     "definition-safety": "| Mistake | [Drizzle](https://orm.drizzle.team) | [MikroORM](https://mikro-orm.io) | [Prisma](https://www.prisma.io) | [Sequelize](https://sequelize.org) | [TypeORM](https://typeorm.io) | [UQL (decorators)](https://uql-orm.dev) | [UQL (schema)](https://uql-orm.dev) |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Misspelled option on a column | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |\n| Text length on a numeric column | ✅ | ❌ | ✅ | ❌ | ❌ | ✅ | ✅ |\n| Default of the wrong type | ✅ | ❌ | ✅ | ❌ | ❌ | ✅ | ✅ |\n| Default outside the column's enum | ✅ | ❌ | ✅ | ❌ | ❌ | ✅ | ✅ |\n| Declared type disagreeing with its column | - | - | - | ❌ | ❌ | ✅ | - |\n| Nullable column declared always present | - | - | - | ❌ | ❌ | ✅ | - |\n| Optimistic lock on a text column | - | ❌ | - | - | ❌ | ✅ | ✅ |\n| Generated column reading a misspelled column | ✅ | ❌ | - | - | ❌ | ✅ | ✅ |\n| Foreign key naming a missing column | ✅ | - | ✅ | ❌ | ❌ | ✅ | ✅ |\n| Foreign key of another type than the key it references | ❌ | - | ❌ | ❌ | ❌ | ✅ | ✅ |\n| Inverse side naming a missing relation | ❌ | ✅ | ✅ | - | ❌ | ✅ | ✅ |\n| Index on a missing column | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | ✅ |\n| **Caught** | 7 of 9 | 3 of 8 | 7 of 8 | 1 of 9 | 1 of 12 | **12 of 12** | **10 of 10** |\n| **Instantiations** to check the model | 14,897 | 3,304 | - | 18,788 | **43** | 9,323 | 4,543 |",
     "rename-safety": "| Mention | [Drizzle](https://orm.drizzle.team) | [MikroORM](https://mikro-orm.io) | [Prisma](https://www.prisma.io) | [Sequelize](https://sequelize.org) | [TypeORM](https://typeorm.io) | [UQL](https://uql-orm.dev) |\n| --- | --- | --- | --- | --- | --- | --- |\n| **Definitions** |  |  |  |  |  |  |\n| Index on the field | ✅ | ⚠️ | ✅ | ❌ | ✅ | ✅ |\n| Composite unique index | ✅ | ⚠️ | ✅ | ❌ | ✅ | ✅ |\n| Covering index column | - | ⚠️ | - | - | - | ✅ |\n| Foreign key of a relation | ✅ | ❌ | ✅ | ❌ | ❌ | ✅ |\n| Inverse side of a relation | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |\n| **SQL in definitions** |  |  |  |  |  |  |\n| Expression index | ✅ | ⚠️ | ❌ | ❌ | - | ✅ |\n| Partial index condition | ✅ | ⚠️ | ❌ | ❌ | ❌ | ✅ |\n| Check constraint | ✅ | ⚠️ | ❌ | - | ❌ | ✅ |\n| Generated column | ✅ | ❌ | - | - | ❌ | ✅ |\n| **Queries** |  |  |  |  |  |  |\n| Field in the projection | ✅ | ⚠️ | ⚠️ | ❌ | ✅ | ✅ |\n| Field in the filter | ✅ | ⚠️ | ⚠️ | ✅ | ✅ | ✅ |\n| Field in the sort | ✅ | ⚠️ | ⚠️ | ❌ | ✅ | ✅ |\n| Field inside a loaded relation | ⚠️ | ⚠️ | ⚠️ | ❌ | ✅ | ✅ |\n| Relation loaded by name | ⚠️ | ⚠️ | ⚠️ | ❌ | ✅ | ✅ |\n| Field in inserted data | ⚠️ | ✅ | ⚠️ | ✅ | ✅ | ✅ |\n| Field in updated data | ⚠️ | ⚠️ | ⚠️ | ✅ | ✅ | ✅ |\n| Foreign key in a grouped count | ✅ | ⚠️ | ⚠️ | ❌ | ❌ | ✅ |\n| Field read off the result | ✅ | ✅ | ⚠️ | ✅ | ✅ | ✅ |\n| **Raw SQL in a query** |  |  |  |  |  |  |\n| Raw SQL in a filter | ✅ | ❌ | ⚠️ | ❌ | ✅ | ✅ |\n| **Followed** | 14 | 3 | 4 | 4 | 12 | 19 |\n| **Flagged by the compiler** | 4 | 13 | 10 | 0 | 0 | 0 |\n| **Silently left behind** | 0 | 3 | 3 | 12 | 5 | 0 |"
@@ -29,15 +29,15 @@
         "logo": "https://avatars.githubusercontent.com/u/71667065?s=32",
         "isFloor": true,
         "steps": {
-          "insert": 226,
-          "read": 162,
-          "update": 74,
-          "readAgain": 44,
-          "nested": 197,
-          "delete": 47,
-          "readEmpty": 34
+          "insert": 220,
+          "read": 157,
+          "update": 71,
+          "readAgain": 43,
+          "nested": 195,
+          "delete": 45,
+          "readEmpty": 33
         },
-        "total": 790,
+        "total": 769,
         "adds": 0
       },
       {
@@ -48,15 +48,15 @@
         "logo": "https://avatars.githubusercontent.com/u/2947298?s=32",
         "isFloor": true,
         "steps": {
-          "insert": 241,
-          "read": 220,
-          "update": 85,
-          "readAgain": 53,
-          "nested": 242,
-          "delete": 54,
-          "readEmpty": 40
+          "insert": 234,
+          "read": 208,
+          "update": 81,
+          "readAgain": 51,
+          "nested": 237,
+          "delete": 52,
+          "readEmpty": 38
         },
-        "total": 947,
+        "total": 906,
         "adds": 0
       },
       {
@@ -67,16 +67,16 @@
         "logo": "https://joist-orm.io/favicon.svg",
         "isFloor": false,
         "steps": {
-          "insert": 388,
-          "read": 218,
-          "update": 109,
-          "readAgain": 79,
-          "nested": 279,
-          "delete": 70,
-          "readEmpty": 44
+          "insert": 370,
+          "read": 210,
+          "update": 103,
+          "readAgain": 70,
+          "nested": 269,
+          "delete": 64,
+          "readEmpty": 36
         },
-        "total": 1207,
-        "adds": 250
+        "total": 1140,
+        "adds": 227
       },
       {
         "name": "UQL",
@@ -86,16 +86,16 @@
         "logo": "assets/uql-icon.svg",
         "isFloor": false,
         "steps": {
-          "insert": 271,
-          "read": 245,
-          "update": 106,
-          "readAgain": 70,
-          "nested": 476,
-          "delete": 72,
-          "readEmpty": 57
+          "insert": 265,
+          "read": 234,
+          "update": 101,
+          "readAgain": 67,
+          "nested": 467,
+          "delete": 69,
+          "readEmpty": 55
         },
-        "total": 1315,
-        "adds": 351
+        "total": 1268,
+        "adds": 352
       },
       {
         "name": "UQL (bunSql)",
@@ -105,16 +105,16 @@
         "logo": "assets/uql-icon.svg",
         "isFloor": false,
         "steps": {
-          "insert": 262,
-          "read": 209,
-          "update": 99,
-          "readAgain": 63,
-          "nested": 451,
-          "delete": 66,
-          "readEmpty": 52
+          "insert": 251,
+          "read": 201,
+          "update": 96,
+          "readAgain": 61,
+          "nested": 445,
+          "delete": 64,
+          "readEmpty": 50
         },
-        "total": 1215,
-        "adds": 395
+        "total": 1177,
+        "adds": 397
       },
       {
         "name": "TypeORM",
@@ -124,35 +124,16 @@
         "logo": "https://avatars.githubusercontent.com/u/20165699?s=32",
         "isFloor": false,
         "steps": {
-          "insert": 311,
-          "read": 315,
-          "update": 119,
-          "readAgain": 90,
-          "nested": 389,
-          "delete": 86,
-          "readEmpty": 73
+          "insert": 300,
+          "read": 303,
+          "update": 114,
+          "readAgain": 86,
+          "nested": 383,
+          "delete": 81,
+          "readEmpty": 69
         },
-        "total": 1399,
-        "adds": 421
-      },
-      {
-        "name": "Drizzle (bunSql)",
-        "driver": "bunSql",
-        "url": "https://orm.drizzle.team",
-        "color": "#7ab82d",
-        "logo": "https://avatars.githubusercontent.com/u/108468352?s=32",
-        "isFloor": false,
-        "steps": {
-          "insert": 313,
-          "read": 211,
-          "update": 93,
-          "readAgain": 59,
-          "nested": 456,
-          "delete": 62,
-          "readEmpty": 50
-        },
-        "total": 1265,
-        "adds": 457
+        "total": 1343,
+        "adds": 414
       },
       {
         "name": "Drizzle",
@@ -162,16 +143,35 @@
         "logo": "https://avatars.githubusercontent.com/u/108468352?s=32",
         "isFloor": false,
         "steps": {
-          "insert": 334,
-          "read": 268,
-          "update": 110,
-          "readAgain": 72,
-          "nested": 494,
-          "delete": 74,
-          "readEmpty": 60
+          "insert": 315,
+          "read": 251,
+          "update": 101,
+          "readAgain": 66,
+          "nested": 474,
+          "delete": 67,
+          "readEmpty": 54
         },
-        "total": 1438,
-        "adds": 462
+        "total": 1336,
+        "adds": 428
+      },
+      {
+        "name": "Drizzle (bunSql)",
+        "driver": "bunSql",
+        "url": "https://orm.drizzle.team",
+        "color": "#7ab82d",
+        "logo": "https://avatars.githubusercontent.com/u/108468352?s=32",
+        "isFloor": false,
+        "steps": {
+          "insert": 300,
+          "read": 208,
+          "update": 90,
+          "readAgain": 57,
+          "nested": 448,
+          "delete": 59,
+          "readEmpty": 47
+        },
+        "total": 1220,
+        "adds": 447
       },
       {
         "name": "Sequelize",
@@ -181,16 +181,16 @@
         "logo": "https://avatars.githubusercontent.com/u/3591786?s=32",
         "isFloor": false,
         "steps": {
-          "insert": 309,
-          "read": 368,
-          "update": 179,
-          "readAgain": 97,
-          "nested": 548,
-          "delete": 121,
-          "readEmpty": 77
+          "insert": 299,
+          "read": 359,
+          "update": 172,
+          "readAgain": 91,
+          "nested": 536,
+          "delete": 116,
+          "readEmpty": 73
         },
-        "total": 1725,
-        "adds": 725
+        "total": 1661,
+        "adds": 727
       },
       {
         "name": "MikroORM",
@@ -200,16 +200,16 @@
         "logo": "https://mikro-orm.io/img/logo.svg",
         "isFloor": false,
         "steps": {
-          "insert": 291,
-          "read": 785,
-          "update": 192,
-          "readAgain": 167,
-          "nested": 999,
-          "delete": 144,
-          "readEmpty": 121
+          "insert": 278,
+          "read": 750,
+          "update": 179,
+          "readAgain": 155,
+          "nested": 959,
+          "delete": 136,
+          "readEmpty": 113
         },
-        "total": 2746,
-        "adds": 1725
+        "total": 2591,
+        "adds": 1675
       },
       {
         "name": "Prisma",
@@ -219,16 +219,16 @@
         "logo": "https://avatars.githubusercontent.com/u/17219288?s=32",
         "isFloor": false,
         "steps": {
-          "insert": 485,
-          "read": 772,
-          "update": 219,
-          "readAgain": 129,
-          "nested": 828,
-          "delete": 171,
-          "readEmpty": 108
+          "insert": 464,
+          "read": 754,
+          "update": 213,
+          "readAgain": 122,
+          "nested": 817,
+          "delete": 165,
+          "readEmpty": 102
         },
-        "total": 2722,
-        "adds": 1739
+        "total": 2643,
+        "adds": 1731
       }
     ]
   }

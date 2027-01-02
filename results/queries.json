@@ -1,8 +1,8 @@
 {
-  "measured": "2027-01-01T01:46:14.327Z",
+  "measured": "2027-01-02T13:22:31.778Z",
   "versions": {
     "Drizzle": "0.45.4",
-    "Joist": "2.5.0-next.183",
+    "Joist": "2.5.0-next.189",
     "MikroORM": "7.2.17",
     "Prisma": "8.0.2",
     "Sequelize": "6.37.8",

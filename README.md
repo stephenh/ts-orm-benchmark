@@ -11,33 +11,33 @@ I wrote UQL, so read the tables rather than my summary of them. Clone it and che
 ## Results
 
 <!-- bench:env -->
-> PostgreSQL 19.0, Bun 1.5.0, Node 26.13.1, 12th Gen Intel(R) Core(TM) i9-12900K, January 2027. Medians over 2000 rounds after 250 warmup, in turns, one process per entry and runtime. ± is the 95% interval. Other programs held 1.5 of 24 cores.
+> PostgreSQL 19.0, Bun 1.5.0, Node 26.13.1, 12th Gen Intel(R) Core(TM) i9-12900K, January 2027. Medians over 2000 rounds after 250 warmup, in turns, one process per entry and runtime. ± is the 95% interval. Other programs held 1.4 of 24 cores.
 <!-- /bench:env -->
 
 <!-- bench:versions -->
-_Versions: [Drizzle](https://orm.drizzle.team) 0.45.4 · [Joist](https://joist-orm.io) 2.5.0-next.183 · [MikroORM](https://mikro-orm.io) 7.2.17 · [Prisma](https://www.prisma.io) 8.0.2 · [Sequelize](https://sequelize.org) 6.37.8 · [TypeORM](https://typeorm.io) 1.1.4 · [UQL](https://uql-orm.dev) 1.4.0 · pg 8.23.1 · TypeScript 7.1.2._
+_Versions: [Drizzle](https://orm.drizzle.team) 0.45.4 · [Joist](https://joist-orm.io) 2.5.0-next.189 · [MikroORM](https://mikro-orm.io) 7.2.17 · [Prisma](https://www.prisma.io) 8.0.2 · [Sequelize](https://sequelize.org) 6.37.8 · [TypeORM](https://typeorm.io) 1.1.4 · [UQL](https://uql-orm.dev) 1.4.0 · pg 8.23.1 · TypeScript 7.1.2._
 <!-- /bench:versions -->
 
 <!-- bench:ranking -->
 | # | Entry | Adds µs | Total µs |
 | --- | --- | --- | --- |
-| ref | _bun sql_ | floor | 790 |
-| ref | _raw pg_ | floor | 947 |
-| 1 | **Joist** | +250 ± 28 | 1207 |
-| 2 | UQL | +351 ± 16 | 1315 |
-| 2 | UQL (bunSql) | +395 ± 28 | 1215 |
-| 3 | TypeORM | +421 ± 32 | 1399 |
-| 4 | Drizzle (bunSql) | +457 ± 25 | 1265 |
-| 4 | Drizzle | +462 ± 19 | 1438 |
-| 7 | Sequelize | +725 ± 35 | 1725 |
-| 8 | MikroORM | +1725 ± 48 | 2746 |
-| 8 | Prisma | +1739 ± 64 | 2722 |
+| ref | _bun sql_ | floor | 769 |
+| ref | _raw pg_ | floor | 906 |
+| 1 | **Joist** | +227 ± 22 | 1140 |
+| 2 | UQL | +352 ± 14 | 1268 |
+| 3 | UQL (bunSql) | +397 ± 15 | 1177 |
+| 3 | TypeORM | +414 ± 23 | 1343 |
+| 3 | Drizzle | +428 ± 17 | 1336 |
+| 4 | Drizzle (bunSql) | +447 ± 17 | 1220 |
+| 7 | Sequelize | +727 ± 24 | 1661 |
+| 8 | MikroORM | +1675 ± 26 | 2591 |
+| 8 | Prisma | +1731 ± 33 | 2643 |
 <!-- /bench:ranking -->
 
 Places are by `Adds`, not by total, so a lower total can sit further down when the two floors differ. Entries share a place when their 95% intervals overlap: an equal number is a difference this run cannot resolve, not a tie broken in someone's favour.
 
 <!-- bench:headline -->
-What the ORM itself adds spans 7.0x: 250µs for Joist, 1739µs for Prisma. Totals span only 2.3x, because every entry pays the same database cost.
+What the ORM itself adds spans 7.6x: 227µs for Joist, 1731µs for Prisma. Totals span only 2.3x, because every entry pays the same database cost.
 <!-- /bench:headline -->
 
 ### Per step
@@ -45,17 +45,17 @@ What the ORM itself adds spans 7.0x: 250µs for Joist, 1739µs for Prisma. Total
 <!-- bench:steps -->
 | Entry (µs) | insert | read | nested | Total, 7 steps | Adds |
 | --- | --- | --- | --- | --- | --- |
-| _[bun sql](https://bun.sh/docs/api/sql)_ | 226 | 162 | 197 | 790 | floor |
-| _[raw pg](https://node-postgres.com)_ | 241 | 220 | 242 | 947 | floor |
-| [Joist](https://joist-orm.io) | 388 | 218 | **279** | **1207** | **+250** |
-| [UQL](https://uql-orm.dev) | 271 | 245 | 476 | 1315 | +351 |
-| [UQL (bunSql)](https://uql-orm.dev) | **262** | **209** | 451 | 1215 | +395 |
-| [TypeORM](https://typeorm.io) | 311 | 315 | 389 | 1399 | +421 |
-| [Drizzle (bunSql)](https://orm.drizzle.team) | 313 | 211 | 456 | 1265 | +457 |
-| [Drizzle](https://orm.drizzle.team) | 334 | 268 | 494 | 1438 | +462 |
-| [Sequelize](https://sequelize.org) | 309 | 368 | 548 | 1725 | +725 |
-| [MikroORM](https://mikro-orm.io) | 291 | 785 | 999 | 2746 | +1725 |
-| [Prisma](https://www.prisma.io) | 485 | 772 | 828 | 2722 | +1739 |
+| _[bun sql](https://bun.sh/docs/api/sql)_ | 220 | 157 | 195 | 769 | floor |
+| _[raw pg](https://node-postgres.com)_ | 234 | 208 | 237 | 906 | floor |
+| [Joist](https://joist-orm.io) | 370 | 210 | **269** | **1140** | **+227** |
+| [UQL](https://uql-orm.dev) | 265 | 234 | 467 | 1268 | +352 |
+| [UQL (bunSql)](https://uql-orm.dev) | **251** | **201** | 445 | 1177 | +397 |
+| [TypeORM](https://typeorm.io) | 300 | 303 | 383 | 1343 | +414 |
+| [Drizzle](https://orm.drizzle.team) | 315 | 251 | 474 | 1336 | +428 |
+| [Drizzle (bunSql)](https://orm.drizzle.team) | 300 | 208 | 448 | 1220 | +447 |
+| [Sequelize](https://sequelize.org) | 299 | 359 | 536 | 1661 | +727 |
+| [MikroORM](https://mikro-orm.io) | 278 | 750 | 959 | 2591 | +1675 |
+| [Prisma](https://www.prisma.io) | 464 | 754 | 817 | 2643 | +1731 |
 <!-- /bench:steps -->
 
 insert is an INSERT of 10 rows returning their ids, read a SELECT with a WHERE, a sort and LIMIT 200, nested a SELECT of 50 parents with their children. The other four steps, two updates and deletes by id and two single-row reads, are asserted every round and count in the total, but separate the field by too little to have a column.
@@ -251,14 +251,14 @@ The run behind the tables above, on both runtimes: one bundle built by Bun, so t
 <!-- bench:runtimes -->
 | Entry (µs) | Bun p50 | Bun p99 | Node p50 | Node p99 |
 | --- | --- | --- | --- | --- |
-| [raw pg](https://node-postgres.com) | **947** | 2391 | 1064 | **2298** |
-| [Joist](https://joist-orm.io) | **1207** | **2819** | 1351 | 3309 |
-| [UQL](https://uql-orm.dev) | **1315** | **2956** | 1492 | 3634 |
-| [TypeORM](https://typeorm.io) | **1399** | **3589** | 1718 | 3972 |
-| [Drizzle](https://orm.drizzle.team) | **1438** | **2986** | 1747 | 3484 |
-| [Sequelize](https://sequelize.org) | **1725** | **4129** | 2287 | 4452 |
-| [MikroORM](https://mikro-orm.io) | **2746** | **5920** | 3665 | 7062 |
-| [Prisma](https://www.prisma.io) | **2722** | **5392** | 3187 | 6554 |
+| [raw pg](https://node-postgres.com) | **906** | 1754 | 1023 | **1585** |
+| [Joist](https://joist-orm.io) | **1140** | **1931** | 1251 | 2125 |
+| [UQL](https://uql-orm.dev) | **1268** | **1995** | 1425 | 2923 |
+| [TypeORM](https://typeorm.io) | **1343** | 3088 | 1591 | **2828** |
+| [Drizzle](https://orm.drizzle.team) | **1336** | **2358** | 1638 | 2580 |
+| [Sequelize](https://sequelize.org) | **1661** | **3000** | 2232 | 3373 |
+| [MikroORM](https://mikro-orm.io) | **2591** | **4595** | 3541 | 5777 |
+| [Prisma](https://www.prisma.io) | **2643** | **4139** | 3034 | 5090 |
 <!-- /bench:runtimes -->
 
 ## Memory
@@ -266,7 +266,7 @@ The run behind the tables above, on both runtimes: one bundle built by Bun, so t
 How much heap each entry allocates to serve one lifecycle, which is pressure on the collector rather than memory that stays. Measured on Node: V8's counter moves on allocation rather than at a collection, where on Bun a hundred thousand fresh objects read as zero bytes.
 
 <!-- bench:memory-env -->
-> PostgreSQL 19.0, Node 26.13.1, 12th Gen Intel(R) Core(TM) i9-12900K, January 2027. Median KB allocated per step over 60 rounds after 1000 warmup. No entry lost more than 5% of its samples to a collection, and the most any heap had grown after another 60 rounds, collected, was 0KB.
+> PostgreSQL 19.0, Node 26.13.1, 12th Gen Intel(R) Core(TM) i9-12900K, January 2027. Median KB allocated per step over 60 rounds after 1000 warmup. No entry lost more than 6% of its samples to a collection, and the most any heap had grown after another 60 rounds, collected, was 0KB.
 <!-- /bench:memory-env -->
 
 <!-- bench:memory -->
@@ -274,12 +274,12 @@ How much heap each entry allocates to serve one lifecycle, which is pressure on 
 | --- | --- | --- | --- | --- | --- |
 | _[raw pg](https://node-postgres.com)_ | 12 | 110 | 122 | 278 | floor |
 | [UQL](https://uql-orm.dev) | **45** | 135 | **93** | **387** | **+109** |
-| [Joist](https://joist-orm.io) | 107 | **129** | 205 | 590 | +312 |
+| [Joist](https://joist-orm.io) | 98 | **121** | 186 | 528 | +250 |
 | [Drizzle](https://orm.drizzle.team) | 111 | 266 | 230 | 719 | +441 |
 | [TypeORM](https://typeorm.io) | 102 | 317 | 515 | 1067 | +789 |
 | [Sequelize](https://sequelize.org) | 80 | 438 | 596 | 1299 | +1021 |
-| [MikroORM](https://mikro-orm.io) | 67 | 1263 | 1698 | 3262 | +2984 |
-| [Prisma](https://www.prisma.io) | 306 | 2670 | 1447 | 4754 | +4476 |
+| [MikroORM](https://mikro-orm.io) | 67 | 1264 | 1703 | 3269 | +2991 |
+| [Prisma](https://www.prisma.io) | 308 | 2670 | 1447 | 4758 | +4480 |
 <!-- /bench:memory -->
 
 ## Method

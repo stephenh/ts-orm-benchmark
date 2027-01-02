@@ -15,7 +15,7 @@
         "@types/bun": "^1.5.0",
         "@types/pg": "^8.23.1",
         "drizzle-orm": "0.45.4",
-        "joist-orm": "2.5.0-next.183",
+        "joist-orm": "2.5.0-next.189",
         "oxfmt": "^0.84.0",
         "oxlint": "^1.99.0",
         "pg": "8.23.1",
@@ -814,23 +814,23 @@
 
     "jju": ["jju@1.4.0", "", {}, "sha512-8wb9Yw966OSxApiCt0K3yNJL8pnNeIv+OEq2YMidz4FKP6nonSRoOXc80iXY4JaN2FC11B9qsNmDsm+ZOfMROA=="],
 
-    "joist-codegen": ["joist-codegen@2.5.0-next.183", "", { "dependencies": { "@dprint/formatter": "^0.6.0", "@dprint/json": "^0.28.3", "@inquirer/prompts": "^10.0.1", "@types/jscodeshift": "^17.3.0", "@types/pluralize": "^0.0.33", "change-case": "^5.4.4", "fast-glob": "^3.3.3", "jscodeshift": "^17.4.1", "jsonc-parser": "^3.3.1", "pluralize": "^8.0.0", "prettier": "^3.10.3", "ts-poet": "^6.12.1", "zod": "^4.6.7" }, "peerDependencies": { "joist-utils": "2.5.0-next.183", "knex": "^3.1.0", "pg": "^8.23.0" }, "bin": "build/index.cjs" }, "sha512-F2keIQpYviq++1dku5YVXK5Fmi+g8eoQinqpM5Ygy4TJbs+INNkN9PXZH1pHSkrxVTnorJgh8AJB63zmh6u+nQ=="],
+    "joist-codegen": ["joist-codegen@2.5.0-next.189", "", { "dependencies": { "@dprint/formatter": "^0.6.0", "@dprint/json": "^0.28.3", "@inquirer/prompts": "^10.0.1", "@types/jscodeshift": "^17.3.0", "@types/pluralize": "^0.0.33", "change-case": "^5.4.4", "fast-glob": "^3.3.3", "jscodeshift": "^17.4.1", "jsonc-parser": "^3.3.1", "pluralize": "^8.0.0", "prettier": "^3.10.3", "ts-poet": "^6.12.1", "zod": "^4.6.7" }, "peerDependencies": { "joist-utils": "2.5.0-next.189", "knex": "^3.1.0", "pg": "^8.23.0" }, "bin": "build/index.cjs" }, "sha512-lMLAClI7iwgkyBaRnXD8O0bXgmUxnjaxgATzkQLXss4TLsAI0pqvfaXSi70L5CNTYdV01paagfB4pE6NXzOFnQ=="],
 
-    "joist-core": ["joist-core@2.5.0-next.183", "", { "dependencies": { "ansis": "^4.6.0", "dataloader": "^2.2.3", "temporal-spec": "^1.0.1" }, "peerDependencies": { "joist-utils": "2.5.0-next.183" } }, "sha512-R+dCAmFgfyoWXNsa64IbMgS1TXSgyKVT4NqV4aCovKUHI+kTRIySrDdMXjoYPJvGq51q784EUVMBn2qhYbZFwA=="],
+    "joist-core": ["joist-core@2.5.0-next.189", "", { "dependencies": { "ansis": "^4.6.0", "dataloader": "^2.2.3", "temporal-spec": "^1.0.1" }, "peerDependencies": { "joist-utils": "2.5.0-next.189" } }, "sha512-rThgNfEM4XIbsVL/XGuDmGccxAcl/SwFCRGwC70ItDr8gm7pdmwE/rXcg1z18IJVrCPVNLqW8gff6V9awbX1HQ=="],
 
-    "joist-graphql-codegen": ["joist-graphql-codegen@2.5.0-next.183", "", { "dependencies": { "@dprint/formatter": "^0.6.0", "@dprint/json": "^0.28.3", "change-case": "^5.4.4", "graphql": "^17.1.0", "pluralize": "^8.0.0", "prettier": "^3.10.3", "ts-poet": "^6.12.1" }, "peerDependencies": { "joist-codegen": "2.5.0-next.183", "joist-utils": "2.5.0-next.183", "pg-types": "^4.1.0" } }, "sha512-v02qJTEFEMnSxh+IEsoP862KEWK5vZS0xZDu5gZIv5dPD7VLgmNVAmX+eoykiJMfyp8f71Sx/WG0mfo5Y2dekw=="],
+    "joist-graphql-codegen": ["joist-graphql-codegen@2.5.0-next.189", "", { "dependencies": { "@dprint/formatter": "^0.6.0", "@dprint/json": "^0.28.3", "change-case": "^5.4.4", "graphql": "^17.1.0", "pluralize": "^8.0.0", "prettier": "^3.10.3", "ts-poet": "^6.12.1" }, "peerDependencies": { "joist-codegen": "2.5.0-next.189", "joist-utils": "2.5.0-next.189", "pg-types": "^4.1.0" } }, "sha512-ET+OxQ3ltr7OC3BZOnZSCxnKRUptE06Ftx1xnUt8VF5p9ybF2WwcD++qn5UIXQzsEuyOhvLiGfcjPl8K4gCj7Q=="],
 
-    "joist-graphql-resolver-utils": ["joist-graphql-resolver-utils@2.5.0-next.183", "", { "dependencies": { "graphql": "^17.1.0" }, "peerDependencies": { "joist-core": "2.5.0-next.183", "joist-test-utils": "2.5.0-next.183" } }, "sha512-9+BL0LAMsVa1BUaF/vX8SR5P5PGkz2VjANZbmQIZ/0X8yZE1xE3lii220WpNvXkvWFV3XbnfS0LVDOCPEMDXTg=="],
+    "joist-graphql-resolver-utils": ["joist-graphql-resolver-utils@2.5.0-next.189", "", { "dependencies": { "graphql": "^17.1.0" }, "peerDependencies": { "joist-core": "2.5.0-next.189", "joist-test-utils": "2.5.0-next.189" } }, "sha512-ZklJfRgChL5DqcqNsGpYzkkbjdeNm8hfRbSlRRpE4bAXiGPzwhL+Xg1enSx8/WV889Dxy6O0yl/41AeWYjmK5A=="],
 
-    "joist-knex": ["joist-knex@2.5.0-next.183", "", { "peerDependencies": { "joist-core": "2.5.0-next.183", "knex": "^3.1.0", "pg": "^8.23.0" } }, "sha512-8PmEMsNZmd1ViOx1KMJywi3s5uVA4p+wcVU68XVrpYfTkKLEexhbouCTpiZocSLqylWat9fzJ0RiweQvCnqZhg=="],
+    "joist-knex": ["joist-knex@2.5.0-next.189", "", { "peerDependencies": { "joist-core": "2.5.0-next.189", "knex": "^3.1.0", "pg": "^8.23.0" } }, "sha512-A9R4yWG8jH/xwq+0KlvwX5CAsh/r5XXRGqpDZusko7R3oDlFJVYoMgZuu0eLonaCBHjg5rywVh8L9XBViBauEw=="],
 
-    "joist-migration-utils": ["joist-migration-utils@2.5.0-next.183", "", { "dependencies": { "@types/pluralize": "^0.0.33", "node-pg-migrate": "^9.0.1", "pluralize": "^8.0.0" }, "peerDependencies": { "joist-utils": "2.5.0-next.183", "pg": "^8.23.0" } }, "sha512-ZCyYjeFH1An8PyY96eFPFM66zdcDCqSo7TX2T14JNi1PSCoc7UGD+7XthHSEDIprV7r1rQt5P4YXIKz9PD6TPg=="],
+    "joist-migration-utils": ["joist-migration-utils@2.5.0-next.189", "", { "dependencies": { "@types/pluralize": "^0.0.33", "node-pg-migrate": "^9.0.1", "pluralize": "^8.0.0" }, "peerDependencies": { "joist-utils": "2.5.0-next.189", "pg": "^8.23.0" } }, "sha512-rCqlYkOAHiG+m1VVuDDu9CrQKTBWN3yH6mPfqpCzDL9kIZS288XJrutSceBC00tC+YPEA7C8XZNylwSSmnbL2A=="],
 
-    "joist-orm": ["joist-orm@2.5.0-next.183", "", { "dependencies": { "joist-codegen": "2.5.0-next.183", "joist-core": "2.5.0-next.183", "joist-graphql-codegen": "2.5.0-next.183", "joist-graphql-resolver-utils": "2.5.0-next.183", "joist-knex": "2.5.0-next.183", "joist-migration-utils": "2.5.0-next.183", "joist-test-utils": "2.5.0-next.183", "joist-utils": "2.5.0-next.183" }, "peerDependencies": { "knex": "^3.1.0", "node-pg-migrate": "^9.0.0", "pg": "^8.23.0", "pg-types": "^4.1.0", "postgrejs": "^3.14.1", "postgres": "^4.3.0", "postgres-array": "^3.0.4" }, "optionalPeers": ["knex", "node-pg-migrate", "pg", "postgrejs", "postgres", "postgres-array"], "bin": { "joist-codegen": "./build/codegen.cjs", "joist-pg-migrate": "./build/pg-migrate.cjs" } }, "sha512-W+ODxuAdRkHn5te3ByM/kPr2vmQ70MV0GEygRvpTq1zO6mQmsnhyFsziRNd5RB2TPuFYLjx3ehKFe0Rnw0tSTg=="],
+    "joist-orm": ["joist-orm@2.5.0-next.189", "", { "dependencies": { "joist-codegen": "2.5.0-next.189", "joist-core": "2.5.0-next.189", "joist-graphql-codegen": "2.5.0-next.189", "joist-graphql-resolver-utils": "2.5.0-next.189", "joist-knex": "2.5.0-next.189", "joist-migration-utils": "2.5.0-next.189", "joist-test-utils": "2.5.0-next.189", "joist-utils": "2.5.0-next.189" }, "peerDependencies": { "knex": "^3.1.0", "node-pg-migrate": "^9.0.0", "pg": "^8.23.0", "pg-types": "^4.1.0", "postgrejs": "^3.14.1", "postgres": "^4.3.0", "postgres-array": "^3.0.4" }, "optionalPeers": ["knex", "node-pg-migrate", "pg", "postgrejs", "postgres", "postgres-array"], "bin": { "joist-codegen": "./build/codegen.cjs", "joist-pg-migrate": "./build/pg-migrate.cjs" } }, "sha512-l/Fty4VKCNJi6REsjxiGqNPSjluLvq0d6+qhvlw0lAvp2qEwpDNgL74RQVQktr1tWF7vp4TAsX8TbzPkgQRXow=="],
 
-    "joist-test-utils": ["joist-test-utils@2.5.0-next.183", "", { "dependencies": { "dotenv": "^18.0.10" }, "peerDependencies": { "joist-core": "2.5.0-next.183", "joist-utils": "2.5.0-next.183", "pg": "^8.23.0" } }, "sha512-V+eIPCkYlWxYoiw5paZIvFhTApfrLtRUIV83jC9Pn7qhnV+7hfFtlkZ+1Q4f1UR8ZNBi4vMK5NPR3HiFpshPQA=="],
+    "joist-test-utils": ["joist-test-utils@2.5.0-next.189", "", { "dependencies": { "dotenv": "^18.0.10" }, "peerDependencies": { "joist-core": "2.5.0-next.189", "joist-utils": "2.5.0-next.189", "pg": "^8.23.0" } }, "sha512-6vjZ9JvaxCf4hbtClGY46rDvQA6zHfld0SUtdNXudMZsqywmoouc2bWh+kidO1LpeVjFVKEQ/RTM/v+vTSHCng=="],
 
-    "joist-utils": ["joist-utils@2.5.0-next.183", "", { "peerDependencies": { "pg": "^8.23.0", "pg-connection-string": "^2.14.0" } }, "sha512-XzFCzWXGR7h5e0QfgT+mAPgBHzBRwvGhc6seeVxDIvchjD5tGl5dvHOavQ+FUgduTzlohd+CaP7+lneQKhjQqg=="],
+    "joist-utils": ["joist-utils@2.5.0-next.189", "", { "peerDependencies": { "pg": "^8.23.0", "pg-connection-string": "^2.14.0" } }, "sha512-zyEjfA493hE5izxCqM0POu7CRyKtIp062WbQvsHJAQHWO7FTwO0BT3Cm/Mt4KRP5tQ2IO3iLOKYS3usI5kriFw=="],
 
     "jose": ["jose@6.3.1", "", {}, "sha512-mk93iX+xGxYGLrE4ClUZQ7ejfBIr6BO8ZZJ0/sFHlMAA1lJJRkVTN1eOOf+OWHvX6d0yEAixxyPOE7P6oZhOEg=="],
 
