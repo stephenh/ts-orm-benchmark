@@ -1,12 +1,13 @@
 {
-  "measured": "2026-12-23T17:16:21.093Z",
+  "measured": "2027-01-02T13:22:32.630Z",
   "versions": {
     "Drizzle": "0.45.4",
-    "MikroORM": "7.2.16",
-    "Prisma": "8.0.1",
+    "Joist": "2.5.0-next.189",
+    "MikroORM": "7.2.17",
+    "Prisma": "8.0.2",
     "Sequelize": "6.37.8",
     "TypeORM": "1.1.4",
-    "UQL": "1.0.3",
+    "UQL": "1.4.0",
     "pg": "8.23.1",
     "TypeScript": "7.1.2"
   },
@@ -62,6 +63,7 @@
   ],
   "stems": {
     "Drizzle": "drizzle",
+    "Joist": "joist",
     "MikroORM": "mikro-orm",
     "Prisma": "prisma",
     "Sequelize": "sequelize",

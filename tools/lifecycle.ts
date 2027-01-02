@@ -62,6 +62,13 @@ function rowCount(returned: unknown): number {
   return returned === null || returned === undefined ? 0 : 1;
 }
 
+/** How many children a parent was loaded with, whichever collection its ORM returns. */
+function childCount(children: unknown): number {
+  // An array and MikroORM's collection have a `length`. Joist's holds its array in `get`, which throws if not loaded.
+  const loaded = isRow(children) && !('length' in children) && 'get' in children ? children.get : children;
+  return isRow(loaded) && 'length' in loaded ? Number(loaded.length) : 0;
+}
+
 export const isRow = (value: unknown): value is object => typeof value === 'object' && value !== null;
 
 /** Runs after the meter stops, so reading an entry's return shape here costs it nothing. */
@@ -75,7 +82,7 @@ export function checkStep(entry: string, step: Step, returned: unknown): void {
   }
 
   if (step === 'nested' && Array.isArray(returned)) {
-    const populated = returned.every((parent) => isRow(parent) && 'users' in parent && rowCount(parent.users) > 0);
+    const populated = returned.every((parent) => isRow(parent) && 'users' in parent && childCount(parent.users) > 0);
     expect(populated, `${entry} nested left a company without its users`);
   }
 }

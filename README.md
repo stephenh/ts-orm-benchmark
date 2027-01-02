@@ -2,7 +2,7 @@
 
 What a TypeScript ORM costs you on one real PostgreSQL round trip, in time and in memory, and which mistakes it catches before you run it.
 
-Every entry runs the same seven-step lifecycle over the same `Company`/`User` schema in its own idiomatic API, measured against hand-written `raw pg` and `bun sql` floors, so what you read is the ORM's cost and not Postgres'. Every tool is also [compiled against the same ordinary mistakes](#type-safety), in its queries and in its entity definitions, and [renamed with its own tooling](#rename-safety), and the same lifecycle is [run on Bun and Node](#runtimes) and [weighed for what it allocates](#memory).
+Every entry runs the same seven-step lifecycle over the same `Company`/`User` schema in its own idiomatic API, measured against hand-written `raw pg` and `bun sql` floors, so what you read is the ORM's cost and not Postgres'. Every tool is also [compiled against the same ordinary mistakes](#type-safety) in its queries. Every tool with a hand-written model is also scored on its entity definitions and [renamed with its own tooling](#rename-safety). The same lifecycle is [run on Bun and Node](#runtimes) and [weighed for what it allocates](#memory).
 
 I wrote UQL, so read the tables rather than my summary of them. Clone it and check: that is what the [method](#method) is for.
 
@@ -11,32 +11,33 @@ I wrote UQL, so read the tables rather than my summary of them. Clone it and che
 ## Results
 
 <!-- bench:env -->
-> PostgreSQL 19.0 (Homebrew), Bun 1.5.0, Node 26.13.1, Apple M4 Max, December 2026. Medians over 2000 rounds after 250 warmup, in turns, one process per entry and runtime. ± is the 95% interval. Other programs held 2.4 of 16 cores.
+> PostgreSQL 19.0, Bun 1.5.0, Node 26.13.1, 12th Gen Intel(R) Core(TM) i9-12900K, January 2027. Medians over 2000 rounds after 250 warmup, in turns, one process per entry and runtime. ± is the 95% interval. Other programs held 1.4 of 24 cores.
 <!-- /bench:env -->
 
 <!-- bench:versions -->
-_Versions: [Drizzle](https://orm.drizzle.team) 0.45.4 · [MikroORM](https://mikro-orm.io) 7.2.16 · [Prisma](https://www.prisma.io) 8.0.1 · [Sequelize](https://sequelize.org) 6.37.8 · [TypeORM](https://typeorm.io) 1.1.4 · [UQL](https://uql-orm.dev) 1.0.3 · pg 8.23.1 · TypeScript 7.1.2._
+_Versions: [Drizzle](https://orm.drizzle.team) 0.45.4 · [Joist](https://joist-orm.io) 2.5.0-next.189 · [MikroORM](https://mikro-orm.io) 7.2.17 · [Prisma](https://www.prisma.io) 8.0.2 · [Sequelize](https://sequelize.org) 6.37.8 · [TypeORM](https://typeorm.io) 1.1.4 · [UQL](https://uql-orm.dev) 1.4.0 · pg 8.23.1 · TypeScript 7.1.2._
 <!-- /bench:versions -->
 
 <!-- bench:ranking -->
 | # | Entry | Adds µs | Total µs |
 | --- | --- | --- | --- |
-| ref | _bun sql_ | floor | 1087 |
-| ref | _raw pg_ | floor | 1210 |
-| 1 | **UQL** | +224 ± 46 | 1439 |
-| 1 | **UQL (bunSql)** | +293 ± 40 | 1400 |
-| 2 | Drizzle | +318 ± 41 | 1519 |
-| 2 | Drizzle (bunSql) | +355 ± 54 | 1446 |
-| 2 | TypeORM | +360 ± 58 | 1541 |
-| 4 | Sequelize | +457 ± 52 | 1675 |
-| 7 | Prisma | +1057 ± 74 | 2252 |
-| 7 | MikroORM | +1162 ± 72 | 2372 |
+| ref | _bun sql_ | floor | 769 |
+| ref | _raw pg_ | floor | 906 |
+| 1 | **Joist** | +227 ± 22 | 1140 |
+| 2 | UQL | +352 ± 14 | 1268 |
+| 3 | UQL (bunSql) | +397 ± 15 | 1177 |
+| 3 | TypeORM | +414 ± 23 | 1343 |
+| 3 | Drizzle | +428 ± 17 | 1336 |
+| 4 | Drizzle (bunSql) | +447 ± 17 | 1220 |
+| 7 | Sequelize | +727 ± 24 | 1661 |
+| 8 | MikroORM | +1675 ± 26 | 2591 |
+| 8 | Prisma | +1731 ± 33 | 2643 |
 <!-- /bench:ranking -->
 
 Places are by `Adds`, not by total, so a lower total can sit further down when the two floors differ. Entries share a place when their 95% intervals overlap: an equal number is a difference this run cannot resolve, not a tie broken in someone's favour.
 
 <!-- bench:headline -->
-What the ORM itself adds spans 5.2x: 224µs for UQL, 1162µs for MikroORM. Totals span only 1.7x, because every entry pays the same database cost.
+What the ORM itself adds spans 7.6x: 227µs for Joist, 1731µs for Prisma. Totals span only 2.3x, because every entry pays the same database cost.
 <!-- /bench:headline -->
 
 ### Per step
@@ -44,16 +45,17 @@ What the ORM itself adds spans 5.2x: 224µs for UQL, 1162µs for MikroORM. Total
 <!-- bench:steps -->
 | Entry (µs) | insert | read | nested | Total, 7 steps | Adds |
 | --- | --- | --- | --- | --- | --- |
-| _[bun sql](https://bun.sh/docs/api/sql)_ | 237 | 223 | 198 | 1087 | floor |
-| _[raw pg](https://node-postgres.com)_ | 240 | 275 | 233 | 1210 | floor |
-| [UQL](https://uql-orm.dev) | **271** | 299 | 358 | 1439 | **+224** |
-| [UQL (bunSql)](https://uql-orm.dev) | **271** | 276 | 351 | **1400** | +293 |
-| [Drizzle](https://orm.drizzle.team) | 306 | 312 | 380 | 1519 | +318 |
-| [Drizzle (bunSql)](https://orm.drizzle.team) | 305 | **272** | 367 | 1446 | +355 |
-| [TypeORM](https://typeorm.io) | 299 | 352 | **332** | 1541 | +360 |
-| [Sequelize](https://sequelize.org) | 294 | 375 | 422 | 1675 | +457 |
-| [Prisma](https://www.prisma.io) | 410 | 606 | 572 | 2252 | +1057 |
-| [MikroORM](https://mikro-orm.io) | 293 | 652 | 731 | 2372 | +1162 |
+| _[bun sql](https://bun.sh/docs/api/sql)_ | 220 | 157 | 195 | 769 | floor |
+| _[raw pg](https://node-postgres.com)_ | 234 | 208 | 237 | 906 | floor |
+| [Joist](https://joist-orm.io) | 370 | 210 | **269** | **1140** | **+227** |
+| [UQL](https://uql-orm.dev) | 265 | 234 | 467 | 1268 | +352 |
+| [UQL (bunSql)](https://uql-orm.dev) | **251** | **201** | 445 | 1177 | +397 |
+| [TypeORM](https://typeorm.io) | 300 | 303 | 383 | 1343 | +414 |
+| [Drizzle](https://orm.drizzle.team) | 315 | 251 | 474 | 1336 | +428 |
+| [Drizzle (bunSql)](https://orm.drizzle.team) | 300 | 208 | 448 | 1220 | +447 |
+| [Sequelize](https://sequelize.org) | 299 | 359 | 536 | 1661 | +727 |
+| [MikroORM](https://mikro-orm.io) | 278 | 750 | 959 | 2591 | +1675 |
+| [Prisma](https://www.prisma.io) | 464 | 754 | 817 | 2643 | +1731 |
 <!-- /bench:steps -->
 
 insert is an INSERT of 10 rows returning their ids, read a SELECT with a WHERE, a sort and LIMIT 200, nested a SELECT of 50 parents with their children. The other four steps, two updates and deletes by id and two single-row reads, are asserted every round and count in the total, but separate the field by too little to have a column.
@@ -96,6 +98,9 @@ db.query.Company.findMany({
   where: (t, { lte }) => lte(t.id, NESTED_LIMIT),
   orderBy: (t, { asc: a }) => a(t.id),
 })
+
+// Joist
+em().find(Company, { id: { lte: NESTED_LIMIT } }, { populate: 'users', orderBy: { id: 'ASC' } })
 
 // MikroORM
 fork().find(
@@ -148,21 +153,21 @@ What an ORM costs when you get a name or a type wrong. Ordinary mistakes, writte
 The mistakes in each tool's `queries.ts` ([UQL's](tools/uql/queries.ts), for one), against the same model the benchmark runs.
 
 <!-- bench:type-safety -->
-| Mistake | [Drizzle](https://orm.drizzle.team) | [MikroORM](https://mikro-orm.io) | [Prisma](https://www.prisma.io) | [Sequelize](https://sequelize.org) | [TypeORM](https://typeorm.io) | [UQL](https://uql-orm.dev) |
-| --- | --- | --- | --- | --- | --- | --- |
-| Misspelled column in the projection | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |
-| Misspelled column in the filter | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| String value against a numeric column | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |
-| Text operator against a numeric column | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ |
-| Misspelled column in the sort | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |
-| Sum over a text column | ❌ | ❌ | ✅ | ❌ | ✅ | ✅ |
-| Misspelled column inside a loaded relation | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |
-| Misspelled column in inserted data | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Required column left out of inserted data | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
-| Number written into a text column | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Reading a column the projection left out | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ |
-| Reading a misspelled column off a loaded relation | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| **Caught** | 10 of 12 | 10 of 12 | **12 of 12** | 6 of 12 | 10 of 12 | **12 of 12** |
+| Mistake | [Drizzle](https://orm.drizzle.team) | [Joist](https://joist-orm.io) | [MikroORM](https://mikro-orm.io) | [Prisma](https://www.prisma.io) | [Sequelize](https://sequelize.org) | [TypeORM](https://typeorm.io) | [UQL](https://uql-orm.dev) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Misspelled column in the projection | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |
+| Misspelled column in the filter | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| String value against a numeric column | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |
+| Text operator against a numeric column | ❌ | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ |
+| Misspelled column in the sort | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |
+| Sum over a text column | ❌ | ✅ | ❌ | ✅ | ❌ | ✅ | ✅ |
+| Misspelled column inside a loaded relation | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |
+| Misspelled column in inserted data | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Required column left out of inserted data | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
+| Number written into a text column | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Reading a column the projection left out | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ |
+| Reading a misspelled column off a loaded relation | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **Caught** | 10 of 12 | **12 of 12** | 10 of 12 | **12 of 12** | 6 of 12 | 10 of 12 | **12 of 12** |
 <!-- /bench:type-safety -->
 
 TypeScript 6.0 stopped reporting excess properties on an object literal checked against a mapped type over an inferred type parameter, and 7 inherits it, so a projection written that way lets a misspelling through.
@@ -177,7 +182,7 @@ Drizzle's `db.query` is written that way, which is why its flat probes use `db.s
 
 ### Definitions
 
-The mistakes in each tool's `definitions.ts`, made declaring the entities themselves: a `Company`/`User` model with what most schemas need, an enum, defaults, an optimistic lock, a generated column, a foreign key and an index. UQL is scored in both of its forms, decorators on a class and a schema its row is derived from. Prisma's model is not TypeScript, so `prisma contract emit` checks it, which is what writes the types its queries compile against. It accepts a foreign key of another type than the key it references, which Prisma 7's validator refused.
+The mistakes in each tool's `definitions.ts`, made declaring the entities themselves: a `Company`/`User` model with what most schemas need, an enum, defaults, an optimistic lock, a generated column, a foreign key and an index. UQL is scored in both of its forms, decorators on a class and a schema its row is derived from. Prisma's model is not TypeScript, so `prisma contract emit` checks it, which is what writes the types its queries compile against. It accepts a foreign key of another type than the key it references, which Prisma 7's validator refused. Joist has no column: it generates its entities from the database's own schema, so it has no definitions to get wrong.
 
 <!-- bench:definition-safety -->
 | Mistake | [Drizzle](https://orm.drizzle.team) | [MikroORM](https://mikro-orm.io) | [Prisma](https://www.prisma.io) | [Sequelize](https://sequelize.org) | [TypeORM](https://typeorm.io) | [UQL (decorators)](https://uql-orm.dev) | [UQL (schema)](https://uql-orm.dev) |
@@ -202,7 +207,7 @@ The mistakes in each tool's `definitions.ts`, made declaring the entities themse
 
 ## Rename safety
 
-What an ORM costs when you rename a field: here `emailAddress` to `email`, `employerId` to `workplaceId` and `employer` to `workplace`. Each entry's model and every place that names three of its members are in the tool's `renames/`, written the most rename-friendly way its API allows, then renamed with that tool's own rename: TypeScript's language server, or Prisma's for its contract. For TypeORM that way is its decorators, whose inverse side takes a callback where an entity schema takes a string; they need `experimentalDecorators`, which UQL's standard decorators cannot share a project with, so [tools/typeorm/renames/](tools/typeorm/renames/) has its own. A rename takes the column with the field, which is what every entry maps by default; Prisma's server also adds `@map` to keep the old column, and that edit is left out.
+What an ORM costs when you rename a field: here `emailAddress` to `email`, `employerId` to `workplaceId` and `employer` to `workplace`. Each entry's model and every place that names three of its members are in the tool's `renames/`, written the most rename-friendly way its API allows, then renamed with that tool's own rename: TypeScript's language server, or Prisma's for its contract. For TypeORM that way is its decorators, whose inverse side takes a callback where an entity schema takes a string; they need `experimentalDecorators`, which UQL's standard decorators cannot share a project with, so [tools/typeorm/renames/](tools/typeorm/renames/) has its own. A rename takes the column with the field, which is what every entry maps by default; Prisma's server also adds `@map` to keep the old column, and that edit is left out. Joist has no column here either: you rename a field with a migration and a new codegen, not with a language server.
 
 [uql-orm.dev/rename-safety](https://uql-orm.dev/rename-safety) shows these files and renames them live, in the same editor tabs as its type-safety page.
 
@@ -246,13 +251,14 @@ The run behind the tables above, on both runtimes: one bundle built by Bun, so t
 <!-- bench:runtimes -->
 | Entry (µs) | Bun p50 | Bun p99 | Node p50 | Node p99 |
 | --- | --- | --- | --- | --- |
-| [raw pg](https://node-postgres.com) | **1210** | **2488** | 1331 | 2697 |
-| [UQL](https://uql-orm.dev) | **1439** | **2887** | 1672 | 3904 |
-| [Drizzle](https://orm.drizzle.team) | **1519** | **3400** | 1842 | 4631 |
-| [TypeORM](https://typeorm.io) | **1541** | 5091 | 1860 | **4289** |
-| [Sequelize](https://sequelize.org) | **1675** | **3912** | 2267 | 5614 |
-| [Prisma](https://www.prisma.io) | **2252** | **6555** | 2735 | 7567 |
-| [MikroORM](https://mikro-orm.io) | **2372** | **5890** | 3262 | 6760 |
+| [raw pg](https://node-postgres.com) | **906** | 1754 | 1023 | **1585** |
+| [Joist](https://joist-orm.io) | **1140** | **1931** | 1251 | 2125 |
+| [UQL](https://uql-orm.dev) | **1268** | **1995** | 1425 | 2923 |
+| [TypeORM](https://typeorm.io) | **1343** | 3088 | 1591 | **2828** |
+| [Drizzle](https://orm.drizzle.team) | **1336** | **2358** | 1638 | 2580 |
+| [Sequelize](https://sequelize.org) | **1661** | **3000** | 2232 | 3373 |
+| [MikroORM](https://mikro-orm.io) | **2591** | **4595** | 3541 | 5777 |
+| [Prisma](https://www.prisma.io) | **2643** | **4139** | 3034 | 5090 |
 <!-- /bench:runtimes -->
 
 ## Memory
@@ -260,28 +266,32 @@ The run behind the tables above, on both runtimes: one bundle built by Bun, so t
 How much heap each entry allocates to serve one lifecycle, which is pressure on the collector rather than memory that stays. Measured on Node: V8's counter moves on allocation rather than at a collection, where on Bun a hundred thousand fresh objects read as zero bytes.
 
 <!-- bench:memory-env -->
-> PostgreSQL 19.0 (Homebrew), Node 26.13.1, Apple M4 Max, December 2026. Median KB allocated per step over 60 rounds after 1000 warmup. No entry lost more than 5% of its samples to a collection, and the most any heap had grown after another 60 rounds, collected, was 0KB.
+> PostgreSQL 19.0, Node 26.13.1, 12th Gen Intel(R) Core(TM) i9-12900K, January 2027. Median KB allocated per step over 60 rounds after 1000 warmup. No entry lost more than 6% of its samples to a collection, and the most any heap had grown after another 60 rounds, collected, was 0KB.
 <!-- /bench:memory-env -->
 
 <!-- bench:memory -->
 | Entry (KB) | insert | read | nested | Total, 7 steps | Adds |
 | --- | --- | --- | --- | --- | --- |
-| _[raw pg](https://node-postgres.com)_ | 12 | 110 | 121 | 277 | floor |
-| [UQL](https://uql-orm.dev) | **45** | **135** | **95** | **385** | **+108** |
-| [Drizzle](https://orm.drizzle.team) | 112 | 266 | 230 | 720 | +443 |
-| [TypeORM](https://typeorm.io) | 104 | 345 | 523 | 1110 | +833 |
-| [Sequelize](https://sequelize.org) | 80 | 438 | 595 | 1298 | +1021 |
-| [MikroORM](https://mikro-orm.io) | 65 | 1259 | 1669 | 3221 | +2944 |
-| [Prisma](https://www.prisma.io) | 315 | 2671 | 1447 | 4769 | +4492 |
+| _[raw pg](https://node-postgres.com)_ | 12 | 110 | 122 | 278 | floor |
+| [UQL](https://uql-orm.dev) | **45** | 135 | **93** | **387** | **+109** |
+| [Joist](https://joist-orm.io) | 98 | **121** | 186 | 528 | +250 |
+| [Drizzle](https://orm.drizzle.team) | 111 | 266 | 230 | 719 | +441 |
+| [TypeORM](https://typeorm.io) | 102 | 317 | 515 | 1067 | +789 |
+| [Sequelize](https://sequelize.org) | 80 | 438 | 596 | 1299 | +1021 |
+| [MikroORM](https://mikro-orm.io) | 67 | 1264 | 1703 | 3269 | +2991 |
+| [Prisma](https://www.prisma.io) | 308 | 2670 | 1447 | 4758 | +4480 |
 <!-- /bench:memory -->
 
 ## Method
 
 - PostgreSQL runs natively, never in a container: a VM between client and server puts its latency into `Adds` instead of cancelling against the floor.
-- One connection each, no pooling, and each entry on its own idiomatic API: `.returning()` for Drizzle, `em.find` for MikroORM, `createAll` for Prisma, `insertMany` for UQL. A single row is read through each tool's own call for one (`findOneById`, `first`, `findOne`, `findByPk`), and an update or delete by id reports how many rows it reached, with no `RETURNING`. MikroORM gets a fresh `em.fork()` per operation, as its [identity-map docs](https://mikro-orm.io/docs/identity-map) call for, so no Unit-of-Work state piles up across the run. Its insert is the one step on `createQueryBuilder`: `em.insertMany` emits the same single `INSERT ... RETURNING "id"` but returns only the first id, so the step could not assert all ten rows through it. Only Prisma needs codegen, and it reaches Postgres through `pg` like the rest.
+- For the figures above, Postgres kept its data on an in-memory disk (tmpfs), with its default settings. We pinned the benchmark to eight performance cores with `taskset -c 0,2,4,6,8,10,12,14`, so that no worker lands on the i9's slower efficiency cores. Postgres itself wasn't pinned.
+- One connection each, no pooling, and each entry on its own idiomatic API: `.returning()` for Drizzle, `em.find` for MikroORM, `createAll` for Prisma, `insertMany` for UQL. A single row is read through each tool's own call for one (`findOneById`, `first`, `findOne`, `findByPk`), and an update or delete by id reports how many rows it reached, with no `RETURNING`. MikroORM gets a fresh `em.fork()` per operation, as its [identity-map docs](https://mikro-orm.io/docs/identity-map) call for, so no Unit-of-Work state piles up across the run. Its insert is the one step on `createQueryBuilder`: `em.insertMany` emits the same single `INSERT ... RETURNING "id"` but returns only the first id, so the step could not assert all ten rows through it. Prisma and Joist need codegen, and both reach Postgres through `pg` like the rest.
+- Joist reads through `em.find` and `em.findOne`, on a new `EntityManager` per operation. Both load whole rows, so its nested and single-row reads also fetch each user's `email`, `companyId` and `createdAt`. The other entries select at most `id` and `name` there. It inserts entities, with `em.create` and `em.flush`. The flush passes `transaction: false`, because Joist opens a transaction by default and no other entry uses one for its insert. It still fetches the ten ids before the insert, so it takes two round trips where every other entry takes one. Its update and delete go through `em.execute`, one statement each. Joist also prepares a query on its fifth run, which is its default, so Postgres skips parsing its SQL. The `raw pg` floor sends every query unprepared.
+- Joist runs with its `lazyRows` option, which is off by default and decodes a column on its first read. The clock stops when the call returns, so Joist's time and memory figures leave out most of that decoding. The other entries' figures include theirs.
 - Entity definitions are each ORM's current API: MikroORM 7 keeps its decorators in a separate package this does not install, TypeORM's need `experimentalDecorators`, which UQL's standard decorators cannot share, so UQL declares its columns with its `f` builders. Built once at startup, off the query path.
-- Timed and scored through the same API, at `strict`, against the same entities and the same columns. Drizzle reaches its flat reads through `db.select()` and its nested read through `db.query`, in both halves, because those are the APIs its version offers for each job.
-- The nested read is one statement for every entry but MikroORM, which selects the parents and then the children by `IN`. Postgres is local here, so the second round trip is cheap; over a network it would not be, and MikroORM would lose ground. Drizzle, Prisma and UQL have Postgres build the children as JSON, so their client reads 50 rows where the floor's join reads 200.
+- Timed and scored through the same API, at `strict`, against the same entities and the same columns, except where Joist loads whole rows. Drizzle reaches its flat reads through `db.select()` and its nested read through `db.query`, in both halves, because those are the APIs its version offers for each job. Joist's `em.find` has no projection, so its projection mistakes use `em.query`, and the one inside a relation uses `toJSON`.
+- The nested read is one statement for every entry but Joist and MikroORM, which select the parents and then the children by their parents' ids. Postgres is local here, so the second round trip is cheap; over a network it would not be, and both would lose ground. Drizzle, Prisma and UQL have Postgres build the children as JSON, so their client reads 50 rows where the floor's join reads 200.
 - Every entry runs in a process of its own per runtime and loads only its own tool, so no other tool's garbage or compiled code lands on it. After warming up they take turns, 25 rounds each and in a new order every cycle. What a tool adds is its turn less its floor's turn of the same cycle, and the figure is the median of those differences, so a machine that slows down slows both halves and cancels out. Only one ever runs, and the first 3 rounds of a turn are not recorded.
 - A run does not start while other programs hold more than a quarter of the cores, and what they held is in the caption. It is refused at the end if over a fifth of a driver's own turns took half as long again as its median, which means something else loaded the machine partway. Only the drivers are judged, so whether a run is kept never depends on how an ORM did in it.
 - All seven steps assert on the rows they return, every round, though only three have a column: a step that quietly does nothing fails instead of winning. CI runs `--verify` on every push.
@@ -334,6 +344,8 @@ Everything about a tool is in `tools/<tool>/`. Add the package as a `devDependen
 | `flow.ts` | The seven steps of [tools/lifecycle.ts](tools/lifecycle.ts) |
 | `queries.ts`, `definitions.ts` | The mistakes of [scripts/catalogue.ts](scripts/catalogue.ts) |
 | `renames/` | A model of its own and the mentions of the same catalogue |
+
+A tool that generates its model from the database, as Joist does, has `entities/` in place of `schema.ts`. It has no `definitions.ts` or `renames/`, and its `tool.ts` lists no definitions. After changing the tables in [scripts/fixture.ts](scripts/fixture.ts), run `bun run bench --verify` to create them, even if a step then fails on the old entities. Then run `bunx joist-codegen` in `tools/joist/`, with `DATABASE_URL` pointing at the `ts_orm_bench` database.
 
 ## License
 

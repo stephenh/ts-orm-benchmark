@@ -1,0 +1,12 @@
+{
+  "codemodVersion": 3,
+  "createFlushFunction": false,
+  "entities": { "Company": { "tag": "c" }, "User": { "tag": "u" } },
+  "entitiesDirectory": "./entities",
+  "esm": true,
+  "idType": "number",
+  "nonDeferredForeignKeys": "ignore",
+  "scaffoldTests": false,
+  "skills": false,
+  "timestampColumns": { "createdAt": { "names": ["created_at"] } }
+}

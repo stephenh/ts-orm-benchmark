@@ -1,7 +1,7 @@
 {
   "name": "ts-orm-benchmark",
   "version": "0.12.0",
-  "description": "TypeScript ORM benchmark: what each one costs on a full PostgreSQL round trip, and which mistakes its types catch. Drizzle vs MikroORM vs Prisma vs Sequelize vs TypeORM vs UQL",
+  "description": "TypeScript ORM benchmark: what each one costs on a full PostgreSQL round trip, and which mistakes its types catch. Drizzle vs Joist vs MikroORM vs Prisma vs Sequelize vs TypeORM vs UQL",
   "type": "module",
   "scripts": {
     "postinstall": "prisma contract emit",
@@ -26,6 +26,7 @@
     "prisma",
     "typeorm",
     "drizzle",
+    "joist",
     "mikro-orm",
     "sequelize",
     "uql",
@@ -35,8 +36,8 @@
   "author": "Roger Padilla <sonemonu@gmail.com>",
   "license": "MIT",
   "devDependencies": {
-    "@mikro-orm/core": "7.2.16",
-    "@mikro-orm/postgresql": "7.2.16",
+    "@mikro-orm/core": "7.2.17",
+    "@mikro-orm/postgresql": "7.2.17",
     "@prisma/orm-family-sql": "8.0.1",
     "@prisma/orm-framework": "8.0.1",
     "@prisma/orm-postgres": "8.0.1",
@@ -45,13 +46,14 @@
     "@types/bun": "^1.5.0",
     "@types/pg": "^8.23.1",
     "drizzle-orm": "0.45.4",
+    "joist-orm": "2.5.0-next.189",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",
     "pg": "8.23.1",
-    "prisma": "8.0.1",
+    "prisma": "8.0.2",
     "sequelize": "6.37.8",
     "typeorm": "1.1.4",
     "typescript": "7.1.2",
-    "uql-orm": "1.0.3"
+    "uql-orm": "1.4.0"
   }
 }

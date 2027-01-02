@@ -1,5 +1,5 @@
 /**
- * Renames each tool's model with its own language server, `tsc --lsp` or `prisma lsp`, and scores each mention the
+ * Renames each hand-written model with its tool's language server, `tsc --lsp` or `prisma lsp`, and scores each mention the
  * catalogue lists by compiling a copy where only it is left behind. Method: README, "Rename safety".
  */
 
@@ -14,6 +14,12 @@ import { applyEdits, type LanguageServer, offsetAt, positionAt, startLanguageSer
 import { type Copy, inCatalogueOrder, type Mark, marksIn, projectOf, withCopies } from './probes';
 import { readJson, readSource, root } from './project';
 import { publish } from './results';
+
+/**
+ * The tools with a hand-written model. A tool with no definitions generates its model from the database, so renaming a
+ * field there takes a migration and a new codegen instead of a language server.
+ */
+const RENAMED = ORMS.filter(({ orm }) => Object.keys(orm.definitions).length > 0);
 
 const isContract = (path: string) => path.endsWith('.prisma');
 
@@ -147,7 +153,7 @@ const startsOf = ({ text, edits }: Renamed): Record<string, number[]> =>
   );
 
 async function main() {
-  const tools = ORMS.map((tool) => ({
+  const tools = RENAMED.map((tool) => ({
     name: tool.name,
     dir: tool.dir,
     sources: filesOf(tool).map((path): Source => {
